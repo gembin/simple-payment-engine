@@ -1,0 +1,31 @@
+[package]
+name = "simple-payment-engine"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+anyhow = "1.0"
+csv = "1.4"
+env_logger = "0.11"
+log = "0.4"
+rust_decimal = "1.40"
+serde = { version = "1.0", features = ["derive"] }
+thiserror = "2.0"
+
+[dev-dependencies]
+rust_decimal_macros = "1.33"
+
+[profile.release]
+# Max optimization for speed
+opt-level = 3
+# Performs "fat" LTO
+lto = true
+# Number of codegen units: 1 means better optimization but slower compilation
+# More units = faster compile, less optimization
+# Compile entire crate as one unit
+codegen-units = 1
+# Enable panic abort instead of unwinding
+# Smaller binary, faster panics, but no backtrace recovery
+panic = "abort"
+# Removes symbol table and debug info from final binary.
+strip = "symbols"
